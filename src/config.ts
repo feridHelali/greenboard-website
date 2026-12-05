@@ -30,6 +30,12 @@ export const release = {
   trialDays: 30,
 };
 
+// Prix de la licence (un numéro de série). Tunisie en dinars, ailleurs en euros. Achat par WhatsApp / e-mail.
+export const pricing = {
+  tunisia: { amount: 60, currency: 'TND', label: '60 DT', region: 'Tunisie' },
+  international: { amount: 20, currency: 'EUR', label: '20 €', region: 'International' },
+};
+
 // Identité légale de l'éditeur : uniquement des données d'entreprise publiques.
 export const company = {
   brand: 'Alfa Computers Apps',
@@ -62,6 +68,8 @@ export function mailLink(subject: string, body = ''): string {
 export const messages = {
   general: "Bonjour, j'aimerais en savoir plus sur GreenBoard.",
   serial: "Bonjour, je souhaite obtenir un numéro de série GreenBoard. Établissement / matière : ",
+  buyTunisia: "Bonjour, je souhaite acheter une licence GreenBoard (60 DT, Tunisie). Établissement / matière : ",
+  buyInternational: "Bonjour, je souhaite acheter une licence GreenBoard (20 €). Pays / établissement : ",
   install: "Bonjour, j'ai besoin d'aide pour installer ou activer GreenBoard.",
   ai: "Bonjour, j'aimerais de l'aide pour connecter un assistant IA (MCP) à GreenBoard.",
   feedback: "Bonjour, j'ai une remarque sur GreenBoard : ",

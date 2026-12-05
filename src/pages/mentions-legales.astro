@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { company, contact, site, release } from '../config';
+import { company, contact, site, release, pricing } from '../config';
 ---
 <Base title="Mentions légales et confidentialité : GreenBoard" description="Éditeur de GreenBoard, conditions de la licence et politique de confidentialité du logiciel et du site." path="/mentions-legales/">
   <section class="section">
@@ -17,7 +17,7 @@ import { company, contact, site, release } from '../config';
       <h2>Licence d’utilisation</h2>
       <ul>
         <li>GreenBoard {release.version} peut être essayé gratuitement pendant {release.trialDays} jours sur chaque poste, toutes fonctions ouvertes.</li>
-        <li>Au-delà, son utilisation demande un numéro de série délivré par l’éditeur. Le numéro est personnel : il ne doit pas être publié ni revendu.</li>
+        <li>Au-delà, son utilisation demande une licence : {pricing.tunisia.label} en Tunisie, {pricing.international.label} dans les autres pays. L’éditeur délivre alors un numéro de série. Le numéro est personnel : il ne doit pas être publié ni revendu.</li>
         <li>Les tableaux, exports et documents que vous créez avec GreenBoard vous appartiennent.</li>
         <li>Le logiciel est fourni tel quel, sans garantie. L’éditeur corrige les défauts signalés dans la mesure du possible.</li>
       </ul>

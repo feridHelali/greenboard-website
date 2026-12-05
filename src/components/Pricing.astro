@@ -1,0 +1,55 @@
+---
+import { pricing, release, whatsappLink, mailLink, messages } from '../config';
+const offers = [
+  { ...pricing.tunisia, note: 'Paiement en dinars, pour les enseignants et établissements en Tunisie.', msg: messages.buyTunisia },
+  { ...pricing.international, note: 'Pour les enseignants et établissements hors de Tunisie.', msg: messages.buyInternational },
+];
+const included = [
+  `Toutes les fonctions, sans limite après les ${release.trialDays} jours d’essai`,
+  'Un numéro de série personnel, saisi une seule fois',
+  'Fonctionne hors ligne, sans compte ni abonnement en ligne',
+  'Aide à l’installation et à l’activation par WhatsApp',
+];
+---
+<section class="section" id="tarifs" aria-labelledby="t-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="t-title">Tarifs</h2>
+      <p>Essayez GreenBoard gratuitement pendant {release.trialDays} jours. Pour continuer, achetez une licence : vous recevez votre numéro de série.</p>
+    </div>
+    <div class="pricing">
+      {offers.map((o) => (
+        <div class="offer">
+          <h3>{o.region}</h3>
+          <p class="price hand">{o.label}</p>
+          <p class="per">par licence (un numéro de série)</p>
+          <p class="note">{o.note}</p>
+          <p class="buy">
+            <a class="btn btn-primary" href={whatsappLink(o.msg)} rel="noopener">Acheter sur WhatsApp</a>
+            {mailLink('Achat licence GreenBoard') && <a class="btn btn-ghost" href={mailLink('Achat licence GreenBoard', o.msg)}>Par e-mail</a>}
+          </p>
+        </div>
+      ))}
+      <div class="included">
+        <h3>Compris dans la licence</h3>
+        <ul>{included.map((i) => <li>{i}</li>)}</ul>
+        <p class="try"><a href="/telecharger/">Commencer par l’essai gratuit</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pricing { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 28px; align-items: stretch; }
+  .offer { background: var(--ardoise); color: var(--craie); border: 10px solid var(--bois); border-radius: 8px; padding: 24px; display: grid; gap: 6px; align-content: start; }
+  .offer h3 { font-size: var(--t-lg); }
+  .price { font-size: clamp(3.4rem, 7vw, 4.6rem); line-height: 1; color: #FFE58A; margin-top: 6px; }
+  .per { color: #C9D4CD; font-size: var(--t-sm); }
+  .note { color: #DCE5DF; margin-top: 10px; }
+  .buy { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .included { padding: 8px 0 0; display: grid; gap: 12px; align-content: start; }
+  .included ul { margin: 0; padding-inline-start: 1.2em; display: grid; gap: 8px; color: var(--encre-2); }
+  .try a { color: var(--ardoise); font-weight: 700; }
+  @media (max-width: 960px) { .pricing { grid-template-columns: 1fr 1fr; } .included { grid-column: 1 / -1; } }
+  @media (max-width: 620px) { .pricing { grid-template-columns: 1fr; } }
+</style>

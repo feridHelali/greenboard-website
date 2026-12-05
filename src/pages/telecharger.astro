@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { release, whatsappLink, messages } from '../config';
+import { release, pricing, whatsappLink, messages } from '../config';
 ---
 <Base
   title={`Télécharger GreenBoard ${release.version} pour Windows`}
@@ -16,7 +16,7 @@ import { release, whatsappLink, messages } from '../config';
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
           <span>Télécharger l’installateur<span class="btn-meta">{release.setup.file}{release.setup.sizeLabel && ` (${release.setup.sizeLabel})`}</span></span>
         </a>
-        <a class="btn btn-ghost" href={whatsappLink(messages.serial)} rel="noopener">Demander un numéro de série</a>
+        <a class="btn btn-ghost" href="/#tarifs">Acheter une licence ({pricing.tunisia.label} ou {pricing.international.label})</a>
       </div>
     </div>
   </section>
@@ -32,7 +32,7 @@ import { release, whatsappLink, messages } from '../config';
         </li>
         <li>
           <h3>Saisissez votre numéro de série, ou passez</h3>
-          <p>Format <code>GB-XXXXX-XXXXX-XXXXX-XXXXX</code>. Sans numéro, GreenBoard démarre en essai gratuit de {release.trialDays} jours, toutes fonctions ouvertes. Vous pourrez saisir le numéro plus tard.</p>
+          <p>Format <code>GB-XXXXX-XXXXX-XXXXX-XXXXX</code>. Sans numéro, GreenBoard démarre en essai gratuit de {release.trialDays} jours, toutes fonctions ouvertes. Vous pourrez saisir le numéro plus tard. La licence coûte {pricing.tunisia.label} en Tunisie et {pricing.international.label} ailleurs.</p>
         </li>
         <li>
           <h3>Choisissez les options</h3>

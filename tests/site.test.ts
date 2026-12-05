@@ -1,7 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { strokeWidth, gridLines, midpoint, chalks } from '../src/lib/chalk.ts';
-import { release, whatsappLink, mailLink, site, contact } from '../src/config.ts';
+import { release, whatsappLink, mailLink, site, contact, pricing, messages } from '../src/config.ts';
+
+test('tarifs : 60 DT en Tunisie, 20 € ailleurs, cohérents avec les messages d’achat', () => {
+  assert.deepEqual([pricing.tunisia.amount, pricing.tunisia.currency], [60, 'TND']);
+  assert.deepEqual([pricing.international.amount, pricing.international.currency], [20, 'EUR']);
+  assert.ok(messages.buyTunisia.includes(pricing.tunisia.label));
+  assert.ok(messages.buyInternational.includes(pricing.international.label));
+});
 
 test('épaisseur : souris et doigt ignorent la pression', () => {
   assert.equal(strokeWidth(4, 0.5, 'mouse'), 4);

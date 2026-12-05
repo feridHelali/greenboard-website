@@ -1,8 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import { contact, whatsappLink, mailLink, messages } from '../config';
+import { contact, pricing, whatsappLink, mailLink, messages } from '../config';
 const topics = [
-  { title: 'Obtenir un numéro de série', text: 'Indiquez votre établissement et votre matière. Un numéro par enseignant ou par poste.', msg: messages.serial, subject: 'Numéro de série GreenBoard' },
+  { title: `Acheter une licence en Tunisie (${pricing.tunisia.label})`, text: 'Indiquez votre établissement et votre matière. Nous vous indiquons le moyen de paiement, puis vous recevez votre numéro de série.', msg: messages.buyTunisia, subject: 'Achat licence GreenBoard (Tunisie)' },
+  { title: `Acheter une licence hors de Tunisie (${pricing.international.label})`, text: 'Indiquez votre pays et votre établissement. Nous vous indiquons le moyen de paiement, puis vous recevez votre numéro de série.', msg: messages.buyInternational, subject: 'Achat licence GreenBoard' },
   { title: 'Aide à l’installation ou à l’activation', text: 'Message de Windows, numéro refusé, mise à jour : décrivez ce qui s’affiche.', msg: messages.install, subject: 'Aide installation GreenBoard' },
   { title: 'Connecter un assistant IA', text: 'Claude Desktop, Claude Code, OpenCode ou un autre client MCP.', msg: messages.ai, subject: 'Assistant IA GreenBoard' },
   { title: 'Une idée, un défaut', text: 'Une fonction qui manque en classe, un comportement étrange : tout retour aide.', msg: messages.feedback, subject: 'Remarque sur GreenBoard' },

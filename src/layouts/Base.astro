@@ -5,7 +5,7 @@ import '@fontsource/caveat/latin-600.css';
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import { site, release, company, contact } from '../config';
+import { site, release, company, contact, pricing } from '../config';
 
 interface Props { title: string; description: string; path?: string; noindex?: boolean }
 const { title, description, path = '/', noindex = false } = Astro.props;
@@ -22,6 +22,10 @@ const softwareLd = {
   inLanguage: 'fr',
   description,
   downloadUrl: release.setup.url,
+  offers: [
+    { '@type': 'Offer', price: String(pricing.tunisia.amount), priceCurrency: pricing.tunisia.currency, eligibleRegion: { '@type': 'Country', name: 'Tunisia' } },
+    { '@type': 'Offer', price: String(pricing.international.amount), priceCurrency: pricing.international.currency },
+  ],
   author: { '@type': 'Person', name: 'Ferid HELALI' },
   publisher: { '@type': 'Organization', name: company.brand, telephone: contact.phoneHref, url: base, logo: `${base}/brand/icon-512.png` },
 };

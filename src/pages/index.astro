@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Board from '../components/Board.astro';
-import { release, whatsappLink, messages, mailLink, site } from '../config';
+import Pricing from '../components/Pricing.astro';
+import { release, whatsappLink, messages, mailLink, site, pricing } from '../config';
 
 const features = [
   { title: 'Écrire comme à la craie', text: 'Stylet sensible à la pression (XP-Pen, Wacom, Surface), tracé lissé, six couleurs dont le blanc craie. La paume posée sur l’écran ne laisse pas de trace.' },
@@ -15,13 +16,14 @@ const features = [
 const steps = [
   { title: 'Téléchargez l’installateur', text: `${release.setup.file}, pour ${release.requirements}. Rien d’autre à installer : .NET est inclus.` },
   { title: 'Installez sans droits administrateur', text: 'GreenBoard s’installe pour votre compte. Cochez « Serveur MCP » si vous voulez l’assistant IA.' },
-  { title: 'Essayez pendant 30 jours', text: 'Toutes les fonctions sont ouvertes. Avant la fin de l’essai, demandez votre numéro de série et saisissez-le une fois.' },
+  { title: 'Essayez pendant 30 jours', text: `Toutes les fonctions sont ouvertes. Pour continuer, achetez une licence (${pricing.tunisia.label} en Tunisie, ${pricing.international.label} ailleurs) et saisissez votre numéro une fois.` },
 ];
 
 const faqs = [
   { q: 'Faut-il Internet ou un compte ?', a: 'Non. GreenBoard fonctionne entièrement hors ligne et ne demande aucun compte. Vos tableaux sont des fichiers .gboard sur votre ordinateur.' },
   { q: 'Quel matériel faut-il ?', a: 'Un PC sous Windows 10 (1809 ou plus récent) ou Windows 11, 64 bits. Une tablette graphique ou un écran tactile avec stylet est conseillé, la souris suffit pour commencer.' },
-  { q: 'Comment obtenir un numéro de série ?', a: 'Écrivez-nous par WhatsApp ou par e-mail depuis la page Contact, en indiquant votre établissement. Le numéro est personnel, au format GB-XXXXX-XXXXX-XXXXX-XXXXX.' },
+  { q: 'Combien coûte GreenBoard ?', a: `La licence coûte ${pricing.tunisia.label} en Tunisie et ${pricing.international.label} ailleurs, après ${release.trialDays} jours d’essai gratuit.` },
+  { q: 'Comment obtenir un numéro de série ?', a: 'Achetez une licence par WhatsApp ou par e-mail depuis la section Tarifs ou la page Contact, en indiquant votre établissement. Le numéro est personnel, au format GB-XXXXX-XXXXX-XXXXX-XXXXX.' },
   { q: 'Que se passe-t-il à la fin de l’essai ?', a: 'GreenBoard demande un numéro de série au démarrage. Vos fichiers .gboard restent intacts et s’ouvrent dès l’activation.' },
   { q: 'Windows affiche « Windows a protégé votre ordinateur ». Est-ce normal ?', a: 'Oui : l’installateur n’est pas encore signé par un certificat. Cliquez sur « Informations complémentaires » puis « Exécuter quand même ». Vous pouvez vérifier l’empreinte SHA-256 sur la page de téléchargement.' },
   { q: 'L’assistant IA est-il obligatoire ?', a: 'Non, c’est une option. GreenBoard ne contacte aucun service d’IA par lui-même : c’est votre assistant (Claude, OpenCode…) qui dessine sur le tableau quand vous le lui demandez.' },
@@ -29,7 +31,7 @@ const faqs = [
 ---
 <Base
   title="GreenBoard : le tableau blanc infini pour l'enseignement, sur Windows"
-  description="Tableau blanc infini pour enseignants : stylet sensible à la pression, formes, pages, export PDF, illustrations de cours dessinées par l'IA. Windows 10 et 11, hors ligne, essai gratuit 30 jours."
+  description="Tableau blanc infini pour enseignants : stylet sensible à la pression, formes, pages, export PDF, illustrations de cours dessinées par l'IA. Windows 10 et 11, hors ligne, essai gratuit 30 jours, licence 60 DT en Tunisie ou 20 €."
 >
   <Board />
 
@@ -90,10 +92,12 @@ const faqs = [
       </ol>
       <p class="steps-cta">
         <a class="btn btn-primary" href="/telecharger/">Télécharger GreenBoard {release.version}</a>
-        <a class="btn btn-ghost" href={whatsappLink(messages.serial)} rel="noopener">Demander un numéro de série</a>
+        <a class="btn btn-ghost" href="#tarifs">Voir les tarifs</a>
       </p>
     </div>
   </section>
+
+  <Pricing />
 
   <section class="section" id="confidentialite" aria-labelledby="p-title">
     <div class="wrap privacy">
