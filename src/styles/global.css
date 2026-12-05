@@ -69,3 +69,5 @@ code { font-family: Consolas, 'Cascadia Mono', monospace; font-size: .92em; }
 .btn svg { flex: none; }
 
 .hand { font-family: var(--hand); font-weight: 600; }
+
+.note a { color: var(--ardoise); font-weight: 700; }

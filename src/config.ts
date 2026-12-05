@@ -17,14 +17,14 @@ export const site = {
 const releases = 'https://github.com/feridHelali/greenboard-website/releases/latest/download';
 
 export const release = {
-  version: '1.2.0',
+  version: '1.2.1',
   date: '2026-12',
   requirements: 'Windows 10 (1809 ou plus récent) ou Windows 11, 64 bits',
   setup: {
     url: `${releases}/GreenBoard-Setup.exe`,
     file: 'GreenBoard-Setup.exe',
     sizeLabel: '87 Mo',
-    sha256: '4f87a6c907cddedc102297d3e65862b4f6777d60d4fdd23362eb48eb995a9d33',
+    sha256: '5c8d91876eda85c96e3c1b7a880c84d7ed7a723ea44849723d440c74344fef35',
   },
   sums: `${releases}/SHA256SUMS.txt`,
   trialDays: 30,

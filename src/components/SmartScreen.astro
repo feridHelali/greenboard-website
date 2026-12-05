@@ -1,0 +1,83 @@
+---
+// Avertissement SmartScreen : pourquoi il apparaît et comment passer, avec une reproduction des deux écrans.
+// Reproduction en HTML (pas une capture d'écran) des textes de Windows 10/11 en français.
+import { release } from '../config';
+---
+<section class="section" id="smartscreen" aria-labelledby="ss-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="ss-title">« Windows a protégé votre ordinateur » : que faire ?</h2>
+      <p>GreenBoard n’est pas encore signé par un certificat de signature de code (un certificat payant, renouvelé chaque année). Windows ne connaît donc pas l’éditeur et affiche un avertissement au premier lancement. Le fichier n’est pas dangereux pour autant : vous pouvez vérifier qu’il est intact avec son empreinte SHA-256, plus bas.</p>
+    </div>
+
+    <ol class="ss-steps">
+      <li>
+        <div class="ss-text">
+          <h3>Si le navigateur hésite à télécharger</h3>
+          <p>Edge ou Chrome peuvent indiquer que <code>{release.setup.file}</code> « n’est pas fréquemment téléchargé ». Ouvrez le menu du téléchargement (les trois points), puis choisissez <strong>Conserver</strong> (Edge : <strong>Conserver quand même</strong>).</p>
+        </div>
+      </li>
+      <li>
+        <div class="ss-text">
+          <h3>Cliquez sur « Informations complémentaires »</h3>
+          <p>Au lancement, la fenêtre bleue de SmartScreen ne propose d’abord que « Ne pas exécuter ». Cliquez sur le lien <strong>Informations complémentaires</strong>, sous le texte.</p>
+        </div>
+        <figure class="ss-shot">
+          <div class="ss-dialog" role="img" aria-label="Reproduction : fenêtre « Windows a protégé votre ordinateur » avec le lien Informations complémentaires et le bouton Ne pas exécuter">
+            <span class="ss-close" aria-hidden="true">×</span>
+            <p class="ss-h">Windows a protégé votre ordinateur</p>
+            <p class="ss-p">Microsoft Defender SmartScreen a empêché le démarrage d’une application non reconnue. L’exécution de cette application peut mettre votre ordinateur en danger.</p>
+            <p class="ss-link ss-target">Informations complémentaires</p>
+            <div class="ss-bar"><span class="ss-btn">Ne pas exécuter</span></div>
+          </div>
+          <figcaption>Reproduction de l’écran de Windows 11. Cliquez sur le lien entouré.</figcaption>
+        </figure>
+      </li>
+      <li>
+        <div class="ss-text">
+          <h3>Vérifiez le nom, puis « Exécuter quand même »</h3>
+          <p>La fenêtre affiche maintenant l’application <code>{release.setup.file}</code> et « Éditeur inconnu ». Cliquez sur <strong>Exécuter quand même</strong> : l’installation de GreenBoard commence. Windows ne le redemandera plus pour ce fichier.</p>
+        </div>
+        <figure class="ss-shot">
+          <div class="ss-dialog" role="img" aria-label={`Reproduction : fenêtre SmartScreen dépliée, Application ${release.setup.file}, Éditeur inconnu, boutons Exécuter quand même et Ne pas exécuter`}>
+            <span class="ss-close" aria-hidden="true">×</span>
+            <p class="ss-h">Windows a protégé votre ordinateur</p>
+            <p class="ss-p">Microsoft Defender SmartScreen a empêché le démarrage d’une application non reconnue. L’exécution de cette application peut mettre votre ordinateur en danger.</p>
+            <p class="ss-p ss-meta">Application : {release.setup.file}<br />Éditeur : Éditeur inconnu</p>
+            <div class="ss-bar"><span class="ss-btn ss-target">Exécuter quand même</span><span class="ss-btn">Ne pas exécuter</span></div>
+          </div>
+          <figcaption>Le bouton « Exécuter quand même » n’apparaît qu’après le clic sur « Informations complémentaires ».</figcaption>
+        </figure>
+      </li>
+    </ol>
+
+    <p class="ss-note"><strong>Dans un établissement</strong>, l’administrateur informatique peut bloquer les applications non signées : transmettez-lui le lien de cette page et l’empreinte SHA-256 du fichier. <strong>Un doute ?</strong> Comparez l’empreinte avant d’exécuter le fichier (section suivante).</p>
+  </div>
+</section>
+
+<style>
+  .ss-steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 40px; }
+  .ss-steps > li { counter-increment: s; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 32px; align-items: start; }
+  .ss-steps > li:first-child { grid-template-columns: minmax(0, 1fr); max-width: 76ch; }
+  .ss-text { position: relative; padding-inline-start: 60px; display: grid; gap: 6px; }
+  .ss-text::before { content: counter(s); position: absolute; inset-inline-start: 0; top: -8px; font: 600 2.8rem/1 var(--hand); color: var(--ambre-deep); }
+  .ss-text p { color: var(--encre-2); }
+  .ss-shot { margin: 0; display: grid; gap: 8px; }
+  figcaption { font-size: var(--t-xs); color: var(--muted); }
+
+  /* Reproduction de la fenêtre SmartScreen (Windows 10/11) */
+  .ss-dialog { position: relative; background: #0D5BA6; color: #FFFFFF; font-family: 'Segoe UI', system-ui, sans-serif;
+    padding: 26px 26px 0; border-radius: 6px; box-shadow: 0 12px 30px rgba(0, 0, 0, .25); max-width: 520px; }
+  .ss-close { position: absolute; top: 6px; right: 14px; font-size: 22px; opacity: .85; }
+  .ss-h { font-size: 1.55rem; font-weight: 300; line-height: 1.25; margin-bottom: 14px; }
+  .ss-p { font-size: .9rem; line-height: 1.45; margin-bottom: 12px; }
+  .ss-meta { margin-top: 4px; }
+  .ss-link { font-size: .9rem; text-decoration: underline; margin-bottom: 26px; display: inline-block; }
+  .ss-bar { display: flex; justify-content: flex-end; gap: 8px; margin: 0 -26px; padding: 12px 16px; background: #0A4F91; border-radius: 0 0 6px 6px; }
+  .ss-btn { border: 1px solid rgba(255, 255, 255, .85); padding: 5px 18px; font-size: .88rem; }
+  /* L'élément à cliquer, entouré comme au feutre */
+  .ss-target { outline: 3px solid var(--ambre); outline-offset: 4px; border-radius: 3px; }
+
+  .ss-note { margin-top: 36px; max-width: 76ch; color: var(--encre-2); }
+  @media (max-width: 860px) { .ss-steps > li { grid-template-columns: minmax(0, 1fr); } }
+</style>

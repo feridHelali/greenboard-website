@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import SmartScreen from '../components/SmartScreen.astro';
 import { release, pricing, whatsappLink, messages } from '../config';
 ---
 <Base
@@ -28,7 +29,7 @@ import { release, pricing, whatsappLink, messages } from '../config';
         <li>
           <h3>Ouvrez le fichier téléchargé</h3>
           <p>Vous le trouverez dans « Téléchargements », sous le nom <code>{release.setup.file}</code>.</p>
-          <p class="note">Windows peut afficher « Windows a protégé votre ordinateur » : l’installateur n’est pas encore signé par un certificat. Cliquez sur <strong>Informations complémentaires</strong>, puis <strong>Exécuter quand même</strong>. Vérifiez l’empreinte ci-dessous si vous le souhaitez.</p>
+          <p class="note">Windows peut afficher « Windows a protégé votre ordinateur » : l’installateur n’est pas encore signé par un certificat. Cliquez sur <strong>Informations complémentaires</strong>, puis <strong>Exécuter quand même</strong>. <a href="#smartscreen">Voir les écrans pas à pas</a>.</p>
         </li>
         <li>
           <h3>Saisissez votre numéro de série, ou passez</h3>
@@ -47,6 +48,8 @@ import { release, pricing, whatsappLink, messages } from '../config';
       <p class="help"><a href={whatsappLink(messages.install)} rel="noopener">Besoin d’aide pour l’installation ou l’activation ?</a></p>
     </div>
   </section>
+
+  <SmartScreen />
 
   <section class="section" id="empreinte" aria-labelledby="sha-title">
     <div class="wrap">
