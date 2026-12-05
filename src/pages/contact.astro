@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import { contact, whatsappLink, mailLink, messages } from '../config';
+const topics = [
+  { title: 'Obtenir un numéro de série', text: 'Indiquez votre établissement et votre matière. Un numéro par enseignant ou par poste.', msg: messages.serial, subject: 'Numéro de série GreenBoard' },
+  { title: 'Aide à l’installation ou à l’activation', text: 'Message de Windows, numéro refusé, mise à jour : décrivez ce qui s’affiche.', msg: messages.install, subject: 'Aide installation GreenBoard' },
+  { title: 'Connecter un assistant IA', text: 'Claude Desktop, Claude Code, OpenCode ou un autre client MCP.', msg: messages.ai, subject: 'Assistant IA GreenBoard' },
+  { title: 'Une idée, un défaut', text: 'Une fonction qui manque en classe, un comportement étrange : tout retour aide.', msg: messages.feedback, subject: 'Remarque sur GreenBoard' },
+];
+---
+<Base title="Contact et numéro de série : GreenBoard" description="Demandez un numéro de série GreenBoard, de l'aide à l'installation ou à la configuration de l'assistant IA, par WhatsApp ou par e-mail." path="/contact/">
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h1>Nous contacter</h1>
+        <p>Choisissez un sujet : le message est prérempli, vous n’avez plus qu’à le compléter. Réponse en français, en général dans la journée.</p>
+      </div>
+      <ul class="topics">
+        {topics.map((t) => (
+          <li>
+            <h2>{t.title}</h2>
+            <p>{t.text}</p>
+            <p class="links">
+              <a class="btn btn-primary" href={whatsappLink(t.msg)} rel="noopener">Écrire sur WhatsApp</a>
+              {mailLink(t.subject) && <a class="btn btn-ghost" href={mailLink(t.subject, t.msg)}>Écrire un e-mail</a>}
+            </p>
+          </li>
+        ))}
+      </ul>
+      <p class="direct">Téléphone : <a href={`tel:${contact.phoneHref}`}>{contact.phoneDisplay}</a>{contact.email && <>. E-mail : <a href={`mailto:${contact.email}`}>{contact.email}</a></>}. Interlocuteur : {contact.person}, Alfa Computers Apps.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  h1 { font-size: var(--t-2xl); }
+  .topics { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .topics li { border-top: 3px solid var(--ardoise); padding-top: 14px; display: grid; gap: 8px; align-content: start; }
+  .topics h2 { font-size: var(--t-lg); }
+  .topics p { color: var(--encre-2); }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+  .btn-ghost { color: var(--ardoise); }
+  .direct { margin-top: 40px; color: var(--encre-2); }
+  .direct a { color: var(--ardoise); font-weight: 700; }
+  @media (max-width: 760px) { .topics { grid-template-columns: 1fr; } }
+</style>

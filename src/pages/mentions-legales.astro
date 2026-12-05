@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import { company, contact, site, release } from '../config';
+---
+<Base title="Mentions légales et confidentialité : GreenBoard" description="Éditeur de GreenBoard, conditions de la licence et politique de confidentialité du logiciel et du site." path="/mentions-legales/">
+  <section class="section">
+    <div class="wrap prose">
+      <h1>Mentions légales</h1>
+
+      <h2>Éditeur</h2>
+      <p>GreenBoard est édité par <strong>{company.brand}</strong>, marque de {company.legalName} ({company.form}), représentée par {company.owner}.<br />
+      RNE : {company.rne}<br />Matricule fiscal : {company.taxId}<br />
+      Adresse : {company.address}<br />
+      Téléphone : <a href={`tel:${contact.phoneHref}`}>{contact.phoneDisplay}</a>{contact.email && <><br />E-mail : <a href={`mailto:${contact.email}`}>{contact.email}</a></>}</p>
+      <p>Conception et développement : {site.author}.</p>
+
+      <h2>Licence d’utilisation</h2>
+      <ul>
+        <li>GreenBoard {release.version} peut être essayé gratuitement pendant {release.trialDays} jours sur chaque poste, toutes fonctions ouvertes.</li>
+        <li>Au-delà, son utilisation demande un numéro de série délivré par l’éditeur. Le numéro est personnel : il ne doit pas être publié ni revendu.</li>
+        <li>Les tableaux, exports et documents que vous créez avec GreenBoard vous appartiennent.</li>
+        <li>Le logiciel est fourni tel quel, sans garantie. L’éditeur corrige les défauts signalés dans la mesure du possible.</li>
+      </ul>
+
+      <h2 id="confidentialite">Confidentialité</h2>
+      <h3>Le logiciel</h3>
+      <ul>
+        <li>GreenBoard fonctionne hors ligne. Il n’envoie aucune donnée à l’éditeur ni à un tiers : pas de compte, pas de télémétrie, pas de vérification en ligne du numéro de série.</li>
+        <li>Les réglages, le numéro de série et les derniers destinataires de partage sont enregistrés uniquement sur votre ordinateur, dans <code>%APPDATA%\GreenBoard</code>.</li>
+        <li>Le partage par e-mail ouvre votre propre messagerie avec le PDF en pièce jointe. GreenBoard n’envoie aucun courrier et ne conserve aucun mot de passe.</li>
+        <li>L’assistant IA est facultatif : si vous le connectez, les demandes que vous lui adressez sont traitées par le service d’IA que vous avez choisi, selon ses propres conditions.</li>
+      </ul>
+      <h3>Ce site</h3>
+      <ul>
+        <li>Aucun cookie, aucun outil de mesure d’audience, aucun script ni police chargés depuis un autre site.</li>
+        <li>L’hébergeur (Render) et GitHub (téléchargements) tiennent des journaux techniques, comme tout serveur web.</li>
+        <li>Le tableau de démonstration fonctionne entièrement dans votre navigateur : rien de ce que vous y dessinez n’est envoyé.</li>
+      </ul>
+    </div>
+  </section>
+</Base>
+<style>
+  .prose { max-width: 76ch; display: grid; gap: 14px; }
+  h1 { font-size: var(--t-2xl); margin-bottom: 8px; }
+  h2 { font-size: var(--t-xl); margin-top: 24px; }
+  h3 { margin-top: 8px; }
+  ul { margin: 0; padding-inline-start: 1.2em; display: grid; gap: 8px; color: var(--encre-2); }
+  p { color: var(--encre-2); }
+  a { color: var(--ardoise); font-weight: 700; }
+</style>

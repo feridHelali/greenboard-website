@@ -1,0 +1,154 @@
+---
+import Base from '../layouts/Base.astro';
+import Board from '../components/Board.astro';
+import { release, whatsappLink, messages, mailLink, site } from '../config';
+
+const features = [
+  { title: 'Écrire comme à la craie', text: 'Stylet sensible à la pression (XP-Pen, Wacom, Surface), tracé lissé, six couleurs dont le blanc craie. La paume posée sur l’écran ne laisse pas de trace.' },
+  { title: 'Un tableau qui ne finit pas', text: 'Zoom de 10 % à 1000 %, Espace et glisser pour se déplacer. Six fonds : blanc, tableau vert, quadrillage, millimétré, Seyès, pointillés.' },
+  { title: 'Formes et texte', text: 'Rectangle, ellipse, triangle, ligne, flèche (Maj pour le carré, le cercle, 45°). Texte tapé au clavier, redimensionnable. Tout s’efface comme l’encre.' },
+  { title: 'Une page par séance', text: 'Des onglets nommés, chacun avec son fond, sa vue et son historique. Annuler et rétablir sans limite : un geste, une étape.' },
+  { title: 'Images annotées', text: 'Importez, glissez-déposez ou collez une image (PNG, JPEG), puis écrivez par-dessus : une carte, un schéma, un énoncé photographié.' },
+  { title: 'Exporter et partager', text: 'PDF vectoriel de toutes les pages, PNG, JPEG ou SVG. Le PDF part en pièce jointe dans votre messagerie, prêt à envoyer aux élèves.' },
+];
+
+const steps = [
+  { title: 'Téléchargez l’installateur', text: `${release.setup.file}, pour ${release.requirements}. Rien d’autre à installer : .NET est inclus.` },
+  { title: 'Installez sans droits administrateur', text: 'GreenBoard s’installe pour votre compte. Cochez « Serveur MCP » si vous voulez l’assistant IA.' },
+  { title: 'Essayez pendant 30 jours', text: 'Toutes les fonctions sont ouvertes. Avant la fin de l’essai, demandez votre numéro de série et saisissez-le une fois.' },
+];
+
+const faqs = [
+  { q: 'Faut-il Internet ou un compte ?', a: 'Non. GreenBoard fonctionne entièrement hors ligne et ne demande aucun compte. Vos tableaux sont des fichiers .gboard sur votre ordinateur.' },
+  { q: 'Quel matériel faut-il ?', a: 'Un PC sous Windows 10 (1809 ou plus récent) ou Windows 11, 64 bits. Une tablette graphique ou un écran tactile avec stylet est conseillé, la souris suffit pour commencer.' },
+  { q: 'Comment obtenir un numéro de série ?', a: 'Écrivez-nous par WhatsApp ou par e-mail depuis la page Contact, en indiquant votre établissement. Le numéro est personnel, au format GB-XXXXX-XXXXX-XXXXX-XXXXX.' },
+  { q: 'Que se passe-t-il à la fin de l’essai ?', a: 'GreenBoard demande un numéro de série au démarrage. Vos fichiers .gboard restent intacts et s’ouvrent dès l’activation.' },
+  { q: 'Windows affiche « Windows a protégé votre ordinateur ». Est-ce normal ?', a: 'Oui : l’installateur n’est pas encore signé par un certificat. Cliquez sur « Informations complémentaires » puis « Exécuter quand même ». Vous pouvez vérifier l’empreinte SHA-256 sur la page de téléchargement.' },
+  { q: 'L’assistant IA est-il obligatoire ?', a: 'Non, c’est une option. GreenBoard ne contacte aucun service d’IA par lui-même : c’est votre assistant (Claude, OpenCode…) qui dessine sur le tableau quand vous le lui demandez.' },
+];
+---
+<Base
+  title="GreenBoard : le tableau blanc infini pour l'enseignement, sur Windows"
+  description="Tableau blanc infini pour enseignants : stylet sensible à la pression, formes, pages, export PDF, illustrations de cours dessinées par l'IA. Windows 10 et 11, hors ligne, essai gratuit 30 jours."
+>
+  <Board />
+
+  <section class="section" id="fonctions" aria-labelledby="f-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="f-title">Tout ce qu’il faut pour un cours au tableau</h2>
+        <p>GreenBoard reprend les gestes du tableau noir et y ajoute ce que la craie ne sait pas faire : de la place à l’infini, des pages, l’export.</p>
+      </div>
+      <dl class="features">
+        {features.map((f) => (
+          <div class="feature">
+            <dt>{f.title}</dt>
+            <dd>{f.text}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section dark" id="ia" aria-labelledby="ia-title">
+    <div class="wrap ia">
+      <div class="section-head">
+        <h2 id="ia-title">Demandez un schéma, il apparaît sur le tableau</h2>
+        <p>Avec un assistant IA compatible MCP (Claude Desktop, Claude Code, OpenCode gratuit…), décrivez l’illustration voulue : circuit RC, cycle de l’eau, organigramme, repère avec une parabole. L’assistant la dessine, la vérifie, puis la pose sur la page ouverte.</p>
+      </div>
+      <figure class="ia-demo">
+        <blockquote class="prompt">« Dessine un circuit RC série avec R = 1 kΩ, C = 10 µF et le sens du courant. »</blockquote>
+        <svg viewBox="0 0 520 250" role="img" aria-label="Exemple : schéma d'un circuit RC série dessiné par l'assistant" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <g stroke="#F4F6EF" stroke-width="2.6">
+            <path d="M80 60 H200 M260 60 H380 V110 M380 160 V200 H80 V160 M80 110 V60" />
+            <rect x="200" y="46" width="60" height="28" rx="2" />
+            <path d="M356 110 H404 M356 124 H404" stroke-width="3.2" />
+            <path d="M380 124 V160" />
+            <circle cx="80" cy="135" r="25" />
+            <path d="M80 122 V148 M73 128 H87" stroke-width="2" />
+          </g>
+          <g stroke="#FFE58A" stroke-width="2.4"><path d="M120 44 H170 M162 38 L170 44 L162 50" /></g>
+          <g fill="#F4F6EF" font-family="Caveat, cursive" font-weight="600" font-size="24">
+            <text x="196" y="32">R = 1 kΩ</text>
+            <text x="414" y="124">C = 10 µF</text>
+            <text x="20" y="142">E</text>
+            <text x="128" y="34" fill="#FFE58A" font-size="22">i</text>
+          </g>
+        </svg>
+        <figcaption>Exemple de rendu. Dix demandes types par matière sont proposées dans GreenBoard, Aide (F1) › Assistant IA.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="demarrer" aria-labelledby="s-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="s-title">Prêt en trois étapes</h2>
+      </div>
+      <ol class="steps">
+        {steps.map((s) => (<li><h3>{s.title}</h3><p>{s.text}</p></li>))}
+      </ol>
+      <p class="steps-cta">
+        <a class="btn btn-primary" href="/telecharger/">Télécharger GreenBoard {release.version}</a>
+        <a class="btn btn-ghost" href={whatsappLink(messages.serial)} rel="noopener">Demander un numéro de série</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="confidentialite" aria-labelledby="p-title">
+    <div class="wrap privacy">
+      <h2 id="p-title">Vos tableaux restent chez vous</h2>
+      <ul>
+        <li>Aucun compte, aucune connexion requise, aucune télémétrie.</li>
+        <li>Les tableaux sont des fichiers <code>.gboard</code> sur votre disque, que vous rangez où vous voulez.</li>
+        <li>Le partage passe par votre propre messagerie : GreenBoard n’envoie jamais de courrier lui-même et ne stocke aucun mot de passe.</li>
+        <li>Ce site ne dépose aucun cookie et ne charge aucun script tiers.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="questions" aria-labelledby="q-title">
+    <div class="wrap">
+      <div class="section-head"><h2 id="q-title">Questions fréquentes</h2></div>
+      <div class="faq">
+        {faqs.map((f) => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
+      </div>
+      <p class="more">Une autre question ? <a href={whatsappLink(messages.general)} rel="noopener">WhatsApp</a>{mailLink('GreenBoard') && <>, <a href={mailLink('GreenBoard')}>e-mail</a></>} ou la <a href="/contact/">page Contact</a>. Le code source est sur <a href={site.repo} rel="noopener">GitHub</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 40px; margin: 0; }
+  .feature { border-top: 3px solid var(--ardoise); padding-top: 14px; }
+  .feature dt { font-weight: 700; font-size: var(--t-lg); margin-bottom: 6px; }
+  .feature dd { margin: 0; color: var(--encre-2); }
+  @media (max-width: 900px) { .features { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .features { grid-template-columns: 1fr; } }
+
+  .ia { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: center; }
+  .ia .section-head { margin-bottom: 0; }
+  .ia-demo { margin: 0; background: var(--ardoise); border: 10px solid var(--bois); border-radius: 8px; padding: 20px; display: grid; gap: 14px; }
+  .prompt { margin: 0; padding: 10px 14px; background: rgba(0, 0, 0, .22); border-radius: var(--r-s); font-size: var(--t-sm); color: #E3EAE5; }
+  figcaption { font-size: var(--t-xs); color: #B9C7BF; }
+  @media (max-width: 900px) { .ia { grid-template-columns: 1fr; } }
+
+  .steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .steps li { counter-increment: s; display: grid; gap: 8px; align-content: start; }
+  .steps li::before { content: counter(s); font: 600 3.2rem/1 var(--hand); color: var(--ambre-deep); }
+  .steps p { color: var(--encre-2); }
+  .steps-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+  .steps-cta .btn-ghost { color: var(--ardoise); }
+  @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
+
+  .privacy { display: grid; grid-template-columns: 1fr 1.4fr; gap: 40px; }
+  .privacy ul { margin: 0; padding-inline-start: 1.2em; display: grid; gap: 10px; color: var(--encre-2); }
+  @media (max-width: 760px) { .privacy { grid-template-columns: 1fr; } }
+
+  .faq { display: grid; max-width: 78ch; border-top: 1px solid var(--line); }
+  details { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; padding: 16px 0; font-weight: 700; list-style-position: outside; }
+  details p { padding-bottom: 16px; color: var(--encre-2); }
+  .more { margin-top: 24px; color: var(--encre-2); }
+  .more a { color: var(--ardoise); font-weight: 700; }
+</style>

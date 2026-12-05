@@ -1,0 +1,39 @@
+---
+import { site, release, company, contact } from '../config';
+const year = new Date().getFullYear();
+---
+<footer class="footer dark">
+  <div class="wrap grid">
+    <div class="about">
+      <p class="brand"><img src="/brand/icon-180.png" alt="" width="28" height="28" /> GreenBoard {release.version}</p>
+      <p>Tableau blanc infini pour l'enseignement, pour Windows. Conçu par {site.author}, édité par {company.brand}.</p>
+    </div>
+    <nav aria-label="Pied de page">
+      <ul>
+        <li><a href="/telecharger/">Télécharger</a></li>
+        <li><a href="/contact/">Contact et numéro de série</a></li>
+        <li><a href="/mentions-legales/">Mentions légales et confidentialité</a></li>
+        <li><a href={site.repo} rel="noopener">Code source sur GitHub</a></li>
+      </ul>
+    </nav>
+    <div class="reach">
+      <p><a href={`tel:${contact.phoneHref}`}>{contact.phoneDisplay}</a></p>
+      {contact.email && <p><a href={`mailto:${contact.email}`}>{contact.email}</a></p>}
+    </div>
+  </div>
+  <div class="wrap legal"><p>© {year} {company.legalName}, Mahdia, Tunisie.</p></div>
+</footer>
+
+<style>
+  .footer { padding-block: 48px 28px; font-size: var(--t-sm); }
+  .grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: var(--t-md); margin-bottom: 8px; }
+  .brand img { border-radius: 6px; }
+  .about p:last-child { color: #C9D4CD; max-width: 42ch; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  a { color: #E3EAE5; }
+  a:hover { color: var(--ambre); }
+  .reach { display: grid; gap: 8px; align-content: start; }
+  .legal { margin-top: 36px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .12); color: #9FB0A7; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+</style>

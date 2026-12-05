@@ -1,0 +1,264 @@
+---
+// Le héros : un vrai tableau vert sur lequel on écrit à la craie (souris, doigt ou stylet avec pression).
+// Gomme « par trait » comme dans l'application : elle retire un tracé entier, pas des pixels.
+import { chalks, backgrounds } from '../lib/chalk';
+import { release } from '../config';
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div class="frame">
+      <div class="board" data-board>
+        <canvas class="bg" data-bg aria-hidden="true"></canvas>
+        <canvas class="ink" data-ink aria-label="Tableau de démonstration : écrivez ou dessinez ici à la craie" role="img"></canvas>
+
+        <div class="copy">
+          <h1 id="hero-title" class="hand">Écrivez, effacez,<br />le tableau continue.</h1>
+          <p class="lead">GreenBoard est un tableau infini pour Windows, pensé pour les enseignants qui écrivent au stylet. Hors ligne, sans compte, en français.</p>
+          <div class="ctas">
+            <a class="btn btn-primary" href="/telecharger/">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+              <span>Télécharger GreenBoard {release.version}<span class="btn-meta">Windows 10 et 11, essai gratuit {release.trialDays} jours</span></span>
+            </a>
+          </div>
+          <p class="try-hint">Le tableau est à vous : écrivez dessus, avec la souris, le doigt ou un stylet.</p>
+        </div>
+
+        <svg class="sketch" viewBox="0 0 420 340" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <g stroke="#F4F6EF" stroke-width="3.2">
+            <path class="d d1" d="M60 280 L340 280 L60 70 Z" />
+            <path class="d d2" d="M60 252 L88 252 L88 280" stroke-width="2.4" />
+          </g>
+          <g stroke="#FFE58A" stroke-width="2.6">
+            <path class="d d3" d="M300 280 A40 40 0 0 0 308 256" />
+          </g>
+          <g fill="#F4F6EF" stroke="none" class="labels">
+            <text x="190" y="314" font-size="30">a</text>
+            <text x="28" y="182" font-size="30">b</text>
+            <text x="212" y="162" font-size="30">c</text>
+            <text x="254" y="270" font-size="22" fill="#FFE58A">α</text>
+          </g>
+          <text class="formula" x="120" y="40" font-size="34" fill="#9AD1FF">a² + b² = c²</text>
+        </svg>
+      </div>
+
+      <div class="tray" id="essayer" role="toolbar" aria-label="Outils du tableau de démonstration">
+        <div class="group" role="radiogroup" aria-label="Couleur de craie">
+          {chalks.map((c, i) => (
+            <button type="button" class="chalk" role="radio" aria-checked={i === 0 ? 'true' : 'false'} data-color={c.color} aria-label={c.label} title={c.label}></button>
+          ))}
+          <button type="button" class="tool" role="radio" aria-checked="false" data-eraser title="Gomme (efface un trait entier)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 16l9-9 6 6-7 7H8z M9 20h11"/></svg>
+            <span>Gomme</span>
+          </button>
+        </div>
+        <div class="group">
+          <button type="button" class="tool" data-undo title="Annuler le dernier geste (Ctrl+Z)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+            <span>Annuler</span>
+          </button>
+          <button type="button" class="tool" data-clear>Tout effacer</button>
+          <label class="bg-pick">
+            <span class="visually-hidden">Fond du tableau</span>
+            <select data-bgselect>
+              {backgrounds.map((b) => <option value={b.id}>{b.label}</option>)}
+            </select>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { background: var(--ardoise-deep); padding-block: clamp(20px, 4vw, 48px) clamp(40px, 6vw, 72px); }
+  .frame { background: linear-gradient(180deg, #9A6A44, var(--bois) 40%, #774E30); padding: clamp(10px, 1.6vw, 18px); border-radius: 10px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 18px 40px rgba(0, 0, 0, .35); }
+  .board { position: relative; min-height: clamp(460px, 62vh, 620px); border-radius: 4px; overflow: hidden; touch-action: none;
+    background: radial-gradient(120% 90% at 30% 20%, #2B5145, var(--ardoise) 55%, #1D3A31); }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ink { cursor: crosshair; }
+  .ink.erasing { cursor: cell; }
+  .copy { position: relative; z-index: 1; pointer-events: none; display: grid; gap: 18px; justify-items: start;
+    padding: clamp(28px, 5vw, 64px); max-width: 640px; color: var(--craie); }
+  .copy a { pointer-events: auto; }
+  h1 { font-size: var(--t-hand); line-height: 1.02; font-weight: 600; text-shadow: 0 0 1px rgba(244, 246, 239, .6); }
+  .lead { font-size: var(--t-lg); color: #DCE5DF; max-width: 46ch; }
+  .ctas { margin-top: 6px; }
+  .try-hint { font-family: var(--hand); font-size: 1.5rem; color: #FFE58A; margin-top: 4px; }
+
+  .sketch { position: absolute; z-index: 0; pointer-events: none; right: clamp(16px, 4vw, 56px); bottom: 24px; width: min(40%, 420px); }
+  .sketch text { font-family: var(--hand); font-weight: 600; }
+  .d { stroke-dasharray: 900; stroke-dashoffset: 900; animation: draw 1.6s ease-out forwards; }
+  .d2 { animation-delay: 1.4s; } .d3 { animation-delay: 1.7s; }
+  .labels, .formula { opacity: 0; animation: appear .5s ease-out 2.1s forwards; }
+  .formula { animation-delay: 2.5s; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes appear { to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .d { stroke-dashoffset: 0; } .labels, .formula { opacity: 1; } }
+
+  /* Rebord du tableau : les craies y sont posées */
+  .tray { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; padding: 12px 6px 2px; color: #FBEBDD; }
+  .group { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .chalk { width: 46px; height: 16px; border-radius: 3px; border: 0; cursor: pointer;
+    box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .15); transition: transform .15s; }
+  .chalk[aria-checked='true'] { transform: translateY(-5px); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .15), 0 5px 0 rgba(0, 0, 0, .25); }
+  .tool { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 6px 12px; border-radius: var(--r-s);
+    border: 1px solid rgba(255, 255, 255, .35); background: rgba(0, 0, 0, .12); color: inherit; font: 700 var(--t-sm)/1 var(--body); cursor: pointer; }
+  .tool:hover { background: rgba(0, 0, 0, .22); }
+  .tool[aria-checked='true'] { background: var(--craie); color: var(--encre); }
+  select { min-height: 38px; padding: 6px 10px; border-radius: var(--r-s); border: 1px solid rgba(255, 255, 255, .35);
+    background: rgba(0, 0, 0, .12); color: inherit; font: 700 var(--t-sm)/1 var(--body); }
+  select option { color: var(--encre); }
+
+  @media (max-width: 760px) {
+    .sketch { display: none; }
+    .board { min-height: 520px; }
+  }
+</style>
+
+<script>
+  import { strokeWidth, midpoint, gridLines, type Background } from '../lib/chalk';
+
+  type Pt = { x: number; y: number; w: number }; // x, y en fraction de la largeur ; w en px rapportés à 1000 px
+  type Stroke = { color: string; pts: Pt[]; seed: number };
+
+  const board = document.querySelector<HTMLElement>('[data-board]')!;
+  const ink = board.querySelector<HTMLCanvasElement>('[data-ink]')!;
+  const bg = board.querySelector<HTMLCanvasElement>('[data-bg]')!;
+  const ctx = ink.getContext('2d')!;
+  const bctx = bg.getContext('2d')!;
+  const strokes: Stroke[] = [];
+  const history: { kind: 'add' | 'remove' | 'clear'; items: Stroke[] }[] = [];
+  let color = '#F4F6EF';
+  let erasing = false;
+  let background: Background = 'uni';
+  let current: Stroke | null = null;
+  let erased: Stroke[] = [];
+  let W = 0, H = 0;
+  const BASE = 3.4; // épaisseur de base, px pour un tableau de 1000 px
+
+  function rng(seed: number) { return () => ((seed = (seed * 16807) % 2147483647) / 2147483647); }
+
+  function resize() {
+    const r = board.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = r.width; H = r.height;
+    for (const c of [ink, bg]) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    drawBackground();
+    redraw();
+  }
+
+  function drawBackground() {
+    bctx.clearRect(0, 0, W, H);
+    const { h, v } = gridLines(background, W, H, 32);
+    bctx.lineWidth = 1;
+    for (const l of h) { bctx.strokeStyle = l.strong ? 'rgba(244,246,239,.30)' : 'rgba(244,246,239,.12)'; bctx.beginPath(); bctx.moveTo(0, l.pos + .5); bctx.lineTo(W, l.pos + .5); bctx.stroke(); }
+    for (const l of v) { bctx.strokeStyle = l.strong ? 'rgba(255,179,199,.45)' : 'rgba(244,246,239,.12)'; bctx.beginPath(); bctx.moveTo(l.pos + .5, 0); bctx.lineTo(l.pos + .5, H); bctx.stroke(); }
+  }
+
+  function px(p: Pt) { return { x: p.x * W, y: p.y * W }; }
+
+  function drawSegment(s: Stroke, i: number, rand: () => number) {
+    const scale = W / 1000;
+    const a = px(s.pts[Math.max(0, i - 2)]), b = px(s.pts[i - 1]), c = px(s.pts[i]);
+    const m1 = midpoint(a, b), m2 = midpoint(b, c);
+    ctx.strokeStyle = s.color;
+    ctx.lineWidth = s.pts[i].w * scale;
+    ctx.beginPath(); ctx.moveTo(m1.x, m1.y); ctx.quadraticCurveTo(b.x, b.y, m2.x, m2.y); ctx.stroke();
+    // Grain de la craie : quelques trous minuscules le long du trait
+    ctx.save(); ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = 'rgba(0,0,0,.55)';
+    const n = 3; const w = ctx.lineWidth;
+    for (let k = 0; k < n; k++) {
+      const t = rand();
+      ctx.fillRect(m1.x + (m2.x - m1.x) * t + (rand() - .5) * w, m1.y + (m2.y - m1.y) * t + (rand() - .5) * w, 1.2, 1.2);
+    }
+    ctx.restore();
+  }
+
+  function drawStroke(s: Stroke) {
+    const rand = rng(s.seed);
+    if (s.pts.length === 1) { const p = px(s.pts[0]); ctx.fillStyle = s.color; ctx.beginPath(); ctx.arc(p.x, p.y, s.pts[0].w * W / 2000, 0, Math.PI * 2); ctx.fill(); return; }
+    for (let i = 1; i < s.pts.length; i++) drawSegment(s, i, rand);
+  }
+
+  function redraw() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    for (const s of strokes) drawStroke(s);
+  }
+
+  function toPt(e: PointerEvent): Pt {
+    const r = ink.getBoundingClientRect();
+    return { x: (e.clientX - r.left) / W, y: (e.clientY - r.top) / W, w: strokeWidth(BASE, e.pressure, e.pointerType) };
+  }
+
+  function eraseAt(e: PointerEvent) {
+    const p = toPt(e); const radius = 14 / W;
+    for (let i = strokes.length - 1; i >= 0; i--) {
+      if (strokes[i].pts.some((q) => Math.hypot(q.x - p.x, q.y - p.y) < radius)) erased.push(...strokes.splice(i, 1));
+    }
+    redraw();
+  }
+
+  ink.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    ink.setPointerCapture(e.pointerId);
+    if (erasing || e.button === 5) { erased = []; eraseAt(e); return; }
+    current = { color, pts: [toPt(e)], seed: (Math.random() * 2147483646 + 1) | 0 };
+    strokes.push(current);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    drawStroke(current);
+  });
+  ink.addEventListener('pointermove', (e) => {
+    if (!ink.hasPointerCapture(e.pointerId)) return;
+    if (!current) { eraseAt(e); return; }
+    const events = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+    const rand = rng(current.seed + current.pts.length);
+    for (const ce of events) { current.pts.push(toPt(ce)); drawSegment(current, current.pts.length - 1, rand); }
+  });
+  const end = (e: PointerEvent) => {
+    if (!ink.hasPointerCapture(e.pointerId)) return;
+    ink.releasePointerCapture(e.pointerId);
+    if (current) { history.push({ kind: 'add', items: [current] }); current = null; redraw(); }
+    else if (erased.length) { history.push({ kind: 'remove', items: erased }); erased = []; }
+  };
+  ink.addEventListener('pointerup', end);
+  ink.addEventListener('pointercancel', end);
+
+  function undo() {
+    const last = history.pop(); if (!last) return;
+    if (last.kind === 'add') for (const s of last.items) strokes.splice(strokes.indexOf(s), 1);
+    else strokes.push(...last.items);
+    redraw();
+  }
+
+  const radios = [...document.querySelectorAll<HTMLButtonElement>('.tray [role=radio]')];
+  function select(btn: HTMLButtonElement) {
+    for (const r of radios) r.setAttribute('aria-checked', String(r === btn));
+    erasing = btn.hasAttribute('data-eraser');
+    if (!erasing) color = btn.dataset.color!;
+    ink.classList.toggle('erasing', erasing);
+  }
+  for (const r of radios) {
+    // Couleur posée par script : la CSP n'autorise pas les attributs style en ligne
+    if (r.dataset.color) r.style.background = r.dataset.color;
+    r.addEventListener('click', () => select(r));
+  }
+  document.querySelector('[data-undo]')!.addEventListener('click', undo);
+  document.querySelector('[data-clear]')!.addEventListener('click', () => {
+    if (!strokes.length) return;
+    history.push({ kind: 'remove', items: strokes.splice(0) });
+    redraw();
+  });
+  document.querySelector<HTMLSelectElement>('[data-bgselect]')!.addEventListener('change', (e) => {
+    background = (e.target as HTMLSelectElement).value as Background;
+    drawBackground();
+  });
+  window.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !(e.target instanceof HTMLInputElement)) { e.preventDefault(); undo(); }
+  });
+
+  new ResizeObserver(resize).observe(board);
+</script>

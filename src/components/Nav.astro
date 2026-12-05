@@ -1,0 +1,34 @@
+---
+const links = [
+  { href: '/#essayer', label: 'Essayer' },
+  { href: '/#fonctions', label: 'Fonctions' },
+  { href: '/#ia', label: 'Assistant IA' },
+  { href: '/#questions', label: 'Questions' },
+  { href: '/contact/', label: 'Contact' },
+];
+---
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="/" aria-label="GreenBoard, accueil">
+      <img src="/brand/icon-180.png" alt="" width="34" height="34" />
+      <span>GreenBoard</span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <ul>{links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+    </nav>
+    <a class="btn btn-primary nav-cta" href="/telecharger/">Télécharger</a>
+  </div>
+</header>
+
+<style>
+  .nav { background: var(--ardoise-deep); color: var(--craie); }
+  .nav-inner { display: flex; align-items: center; gap: 20px; min-height: 64px; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 1.15rem; }
+  .logo img { width: 34px; height: 34px; border-radius: 7px; }
+  nav { margin-inline-start: auto; }
+  ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+  nav a { display: block; padding: 8px 12px; border-radius: var(--r-s); text-decoration: none; font-size: var(--t-sm); color: #C9D4CD; }
+  nav a:hover { color: var(--craie); background: rgba(255, 255, 255, .07); }
+  .nav-cta { min-height: 40px; padding: 8px 16px; font-size: var(--t-sm); }
+  @media (max-width: 860px) { nav { display: none; } .nav-cta { margin-inline-start: auto; } }
+</style>

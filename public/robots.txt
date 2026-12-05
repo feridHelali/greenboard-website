@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://greenboard.onrender.com/sitemap-index.xml

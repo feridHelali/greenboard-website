@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import { release, whatsappLink, messages } from '../config';
+---
+<Base
+  title={`Télécharger GreenBoard ${release.version} pour Windows`}
+  description={`Téléchargez GreenBoard ${release.version} pour ${release.requirements}. Installation sans droits administrateur, rien d'autre à installer, essai gratuit ${release.trialDays} jours.`}
+  path="/telecharger/"
+>
+  <section class="start dark">
+    <div class="wrap start-inner">
+      <h1>Télécharger GreenBoard</h1>
+      <p class="lead">Version {release.version}, pour {release.requirements}. Pas besoin de .NET, de droits administrateur ni d’Internet après le téléchargement.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href={release.setup.url}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+          <span>Télécharger l’installateur<span class="btn-meta">{release.setup.file}{release.setup.sizeLabel && ` (${release.setup.sizeLabel})`}</span></span>
+        </a>
+        <a class="btn btn-ghost" href={whatsappLink(messages.serial)} rel="noopener">Demander un numéro de série</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="install-title">
+    <div class="wrap">
+      <div class="section-head"><h2 id="install-title">Installer en quatre étapes</h2></div>
+      <ol class="steps">
+        <li>
+          <h3>Ouvrez le fichier téléchargé</h3>
+          <p>Vous le trouverez dans « Téléchargements », sous le nom <code>{release.setup.file}</code>.</p>
+          <p class="note">Windows peut afficher « Windows a protégé votre ordinateur » : l’installateur n’est pas encore signé par un certificat. Cliquez sur <strong>Informations complémentaires</strong>, puis <strong>Exécuter quand même</strong>. Vérifiez l’empreinte ci-dessous si vous le souhaitez.</p>
+        </li>
+        <li>
+          <h3>Saisissez votre numéro de série, ou passez</h3>
+          <p>Format <code>GB-XXXXX-XXXXX-XXXXX-XXXXX</code>. Sans numéro, GreenBoard démarre en essai gratuit de {release.trialDays} jours, toutes fonctions ouvertes. Vous pourrez saisir le numéro plus tard.</p>
+        </li>
+        <li>
+          <h3>Choisissez les options</h3>
+          <p>Installation « Complète » pour ajouter le serveur MCP de l’assistant IA, raccourci sur le bureau, ouverture des fichiers <code>.gboard</code> par double-clic.</p>
+        </li>
+        <li>
+          <h3>Ouvrez GreenBoard et écrivez</h3>
+          <p>Touche F1 pour l’aide : fonctionnalités, raccourcis clavier, configuration de l’assistant IA.</p>
+        </li>
+      </ol>
+      <p class="update"><strong>Mise à jour :</strong> installez la nouvelle version par-dessus l’ancienne. Vos tableaux et votre numéro de série sont conservés.</p>
+      <p class="help"><a href={whatsappLink(messages.install)} rel="noopener">Besoin d’aide pour l’installation ou l’activation ?</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="empreinte" aria-labelledby="sha-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="sha-title">Vérifier le fichier</h2>
+        <p>Dans PowerShell : <code>Get-FileHash .\{release.setup.file}</code>. La valeur doit être identique à celle-ci (voir aussi <a href={release.sums}>SHA256SUMS.txt</a>).</p>
+      </div>
+      <table class="files">
+        <thead><tr><th scope="col">Fichier</th><th scope="col">Version</th><th scope="col">SHA-256</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><a href={release.setup.url}>{release.setup.file}</a></td>
+            <td>{release.version}</td>
+            <td><code class="hash">{release.setup.sha256 || 'publiée avec la version'}</code></td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="req"><strong>Configuration requise :</strong> {release.requirements}, environ 400 Mo d’espace libre. Stylet ou écran tactile conseillé.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .start { padding-block: clamp(48px, 7vw, 88px); }
+  .start-inner { display: grid; gap: 18px; justify-items: start; }
+  h1 { font-size: var(--t-2xl); }
+  .lead { font-size: var(--t-lg); color: #DCE5DF; max-width: 60ch; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 28px; max-width: 76ch; }
+  .steps li { counter-increment: s; position: relative; padding-inline-start: 60px; display: grid; gap: 6px; }
+  .steps li::before { content: counter(s); position: absolute; inset-inline-start: 0; top: -8px; font: 600 2.8rem/1 var(--hand); color: var(--ambre-deep); }
+  .steps p { color: var(--encre-2); }
+  .note { background: #FFF6E6; border-inline-start: 4px solid var(--ambre); padding: 10px 14px; border-radius: 0 var(--r-s) var(--r-s) 0; font-size: var(--t-sm); }
+  .update { margin-top: 32px; max-width: 76ch; color: var(--encre-2); }
+  .help { margin-top: 12px; }
+  .help a, .section-head a, .files a { color: var(--ardoise); font-weight: 700; }
+  .files { width: 100%; border-collapse: collapse; background: var(--surface); font-size: var(--t-sm); }
+  .files th, .files td { padding: 12px; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
+  .files th { background: #E6ECE8; }
+  .hash { word-break: break-all; font-size: 12.5px; }
+  .req { margin-top: 16px; color: var(--encre-2); font-size: var(--t-sm); }
+  @media (max-width: 640px) { .files th:nth-child(2), .files td:nth-child(2) { display: none; } }
+</style>

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+*.exe
+*.zip
+# Jamais de numéros de série ici (registre privé dans ..\GreenBoard-licensing)
+serials*.csv
