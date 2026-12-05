@@ -4,7 +4,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const site = {
-  url: 'https://greenboard.onrender.com',
+  url: 'https://greenboard-app.onrender.com',
   name: 'GreenBoard',
   tagline: "Le tableau infini de l'enseignant",
   publisher: 'Alfa Computers Apps',

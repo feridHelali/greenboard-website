@@ -4,7 +4,7 @@
 # GreenBoard — site vitrine
 
 Site de présentation et de téléchargement de **GreenBoard**, tableau blanc infini pour l'enseignement (Windows),
-en français. Hébergé sur Render : **<https://greenboard.onrender.com>**. Plan :
+en français. Hébergé sur Render : **<https://greenboard-app.onrender.com>**. Plan :
 `../GreenBoard/designDocs/04_Sprint4/SPRINT-04.md`.
 
 ## 1. Organisation
@@ -64,7 +64,7 @@ Presque tout est dans **`src/config.ts`** : `site`, `release` (version, taille, 
 
 ## 6. Render
 
-- CLI : `%LOCALAPPDATA%\Programs\render-cli\render.exe` (`render login` une fois). Service créé avec
+- CLI : `%LOCALAPPDATA%\Programs\render-cli\render.exe` (`render login` une fois). Service **`srv-dca0kfm8bjmc738i62vg`** (`greenboard-app`, d'où l'URL `greenboard-app.onrender.com` : le sous-domaine `greenboard` était pris et Render le fixe à la création), créé avec
   `render services create --type static_site …` ; voir `render services` et `render deploys list <id du service>`.
 - Les **en-têtes HTTP** sont posés sur le service ; `render.yaml` les documente mais le modifier ne change **pas** le
   service en ligne.
